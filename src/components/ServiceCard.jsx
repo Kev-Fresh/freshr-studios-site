@@ -174,7 +174,7 @@ export default function ServiceCard({
               to={ctaHref}
               className="font-body text-xs uppercase tracking-widest text-orange hover:text-orange/70 transition-colors duration-150 hidden sm:inline"
             >
-              Book →
+              Ask about it →
             </Link>
             <button
               onClick={() => setOpen(o => !o)}

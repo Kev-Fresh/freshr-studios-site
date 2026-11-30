@@ -117,8 +117,8 @@ export default function Home() {
             <DirectionalCTA to="/archive" className="text-center md:text-left">
               See the Work
             </DirectionalCTA>
-            <DirectionalCTA to="/contact" variant="primary" className="text-center md:text-left">
-              Let's Talk
+            <DirectionalCTA to="/founding" variant="primary" className="text-center md:text-left">
+              Claim a founding spot →
             </DirectionalCTA>
           </motion.div>
         </div>
@@ -188,7 +188,7 @@ export default function Home() {
             {[
               { n: '01', body: 'Your film lives where people look you up: your website, your Google profile, your link in bio.' },
               { n: '02', body: 'The vertical clips go where people scroll: Instagram, TikTok, Stories.' },
-              { n: '03', body: "New customers walk in already feeling like they know you. That's the difference." },
+              { n: '03', body: "That's what it's built for: new customers walking in already feeling like they know you." },
             ].map(({ n, body }, i) => (
               <motion.div
                 key={n}
@@ -207,74 +207,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Services preview ─────────────────────────────────── */}
-      <section data-nav-theme="light" className="section-light py-20 md:py-28">
-        <div className="max-w-screen-xl mx-auto px-6 md:px-10">
-          <motion.div
-            className="flex items-end justify-between mb-6"
-            variants={fadeUp}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div>
-              <h2 className="section-title text-text-dark">
-                <span className="whitespace-nowrap">Services<span className="period-orange period-pulse" aria-hidden="true" /></span>
-              </h2>
-              <UnderlineBar />
-            </div>
-            <Link
-              to="/services"
-              className="hidden md:inline font-body text-sm uppercase tracking-widest text-text-dark/60 hover:text-orange transition-colors duration-150"
-            >
-              View all →
-            </Link>
-          </motion.div>
-          <motion.div
-            className="mb-8"
-            variants={fadeUp}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <FoundingFive />
-          </motion.div>
-          <div>
-            {SERVICES.map((s, i) => (
-              <ServiceCard
-                key={s.title}
-                index={i + 1}
-                title={s.title}
-                tagline={s.tagline}
-                description={s.description}
-                included={s.included}
-                upgradeLine={s.upgradeLine}
-                specs={s.specs}
-                bestFor={s.bestFor}
-                whatFor={s.whatFor}
-                badge={s.title === 'First Frame' ? FIRST_FRAME_BADGE : undefined}
-                badgeHref={s.title === 'First Frame' ? '/founding' : undefined}
-                featured={s.title === 'First Frame'}
-                cta={s.cta}
-                ctaHref={s.ctaHref}
-                image={s.image}
-                video={s.video}
-                onDark={false}
-              />
-            ))}
-          </div>
-          <Link
-            to="/services"
-            className="mt-8 inline-block md:hidden font-body text-sm uppercase tracking-widest text-muted hover:text-orange transition-colors duration-150"
-          >
-            View all services →
-          </Link>
-        </div>
-      </section>
-
-      {/* ── Featured reel ────────────────────────────────────── */}
+      {/* ── Archive ──────────────────────────────────────────── */}
       <section data-nav-theme="dark" className="section-dark py-20 md:py-28 border-t border-white/10">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10">
           <motion.div
@@ -290,6 +223,7 @@ export default function Home() {
                 <span className="whitespace-nowrap">Archive<span className="period-orange period-pulse" aria-hidden="true" /></span>
               </h2>
               <UnderlineBar />
+              <p className="font-body text-sm text-muted mt-3">Already filmed: Showreel · Shelly's Skate Jam · Poetry Book Signing</p>
             </div>
             <Link
               to="/archive"
@@ -379,6 +313,73 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* ── Services preview ─────────────────────────────────── */}
+      <section data-nav-theme="light" className="section-light py-20 md:py-28">
+        <div className="max-w-screen-xl mx-auto px-6 md:px-10">
+          <motion.div
+            className="flex items-end justify-between mb-6"
+            variants={fadeUp}
+            initial={reduced ? false : 'hidden'}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div>
+              <h2 className="section-title text-text-dark">
+                <span className="whitespace-nowrap">Services<span className="period-orange period-pulse" aria-hidden="true" /></span>
+              </h2>
+              <UnderlineBar />
+            </div>
+            <Link
+              to="/services"
+              className="hidden md:inline font-body text-sm uppercase tracking-widest text-text-dark/60 hover:text-orange transition-colors duration-150"
+            >
+              View all →
+            </Link>
+          </motion.div>
+          <motion.div
+            className="mb-8"
+            variants={fadeUp}
+            initial={reduced ? false : 'hidden'}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <FoundingFive />
+          </motion.div>
+          <div>
+            {SERVICES.map((s, i) => (
+              <ServiceCard
+                key={s.title}
+                index={i + 1}
+                title={s.title}
+                tagline={s.tagline}
+                description={s.description}
+                included={s.included}
+                upgradeLine={s.upgradeLine}
+                specs={s.specs}
+                bestFor={s.bestFor}
+                whatFor={s.whatFor}
+                badge={s.title === 'First Frame' ? FIRST_FRAME_BADGE : undefined}
+                badgeHref={s.title === 'First Frame' ? '/founding' : undefined}
+                featured={s.title === 'First Frame'}
+                cta={s.cta}
+                ctaHref={s.ctaHref}
+                image={s.image}
+                video={s.video}
+                onDark={false}
+              />
+            ))}
+          </div>
+          <Link
+            to="/services"
+            className="mt-8 inline-block md:hidden font-body text-sm uppercase tracking-widest text-muted hover:text-orange transition-colors duration-150"
+          >
+            View all services →
+          </Link>
+        </div>
+      </section>
 
       {/* ── CTA ──────────────────────────────────────────────── */}
       <section ref={ctaRef} data-nav-theme="light" className="section-light relative overflow-hidden py-24 md:py-32">
