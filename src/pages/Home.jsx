@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom'
 import ServiceCard from '../components/ServiceCard'
 import WorkItem from '../components/WorkItem'
 import DirectionalCTA from '../components/DirectionalCTA'
-import RevealText from '../components/RevealText'
 import UnderlineBar from '../components/UnderlineBar'
 import FoundingFive, { FIRST_FRAME_BADGE } from '../components/FoundingFive'
 import heroVideo    from '../assets/Videos/Hero.mp4'
@@ -30,7 +29,6 @@ const fadeUp = {
 
 export default function Home() {
   usePageTitle(null)
-  const introRef  = useRef(null)
   const ctaRef    = useRef(null)
   const periodRef = useRef(null)
   const reelRef   = useRef(null)
@@ -42,12 +40,6 @@ export default function Home() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-
-  const { scrollYProgress } = useScroll({
-    target: introRef,
-    offset: ['start end', 'end start'],
-  })
-  const glowY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-40, 40])
 
   const { scrollYProgress: ctaProgress } = useScroll({
     target: ctaRef,
@@ -111,7 +103,7 @@ export default function Home() {
               Short docs about the people and places shaping Buffalo.
             </p>
             <p className="font-body text-sm text-white/45 mt-1">
-              Real stories. Shot like they matter.
+              Let people see you before they say yes.
             </p>
           </motion.div>
 
@@ -126,7 +118,7 @@ export default function Home() {
               See the Work
             </DirectionalCTA>
             <DirectionalCTA to="/contact" variant="primary" className="text-center md:text-left">
-              Start a Project
+              Let's Talk
             </DirectionalCTA>
           </motion.div>
         </div>
@@ -174,7 +166,7 @@ export default function Home() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            Let people see you before they say yes.
+            Ads tell people to buy. A film shows them who you are.
           </motion.p>
         </div>
       </section>
@@ -212,55 +204,6 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── Intro statement ──────────────────────────────────── */}
-      <section ref={introRef} data-nav-theme="dark" className="relative section-dark py-28 md:py-40 overflow-hidden">
-
-        {/* Parallax light bloom — Motion useScroll, no raw listener */}
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{ y: glowY }}
-        >
-          <div
-            className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[56.25rem] h-[37.5rem]"
-            style={{
-              background: 'radial-gradient(ellipse at center, rgba(252,158,79,0.07) 0%, rgba(255,255,255,0.04) 40%, transparent 70%)',
-              borderRadius: '50%',
-            }}
-          />
-        </motion.div>
-
-        {/* Edge vignettes */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'linear-gradient(to bottom, rgb(var(--rgb-dark-bg)) 0%, transparent 18%, transparent 80%, rgb(var(--rgb-dark-bg)) 100%)',
-          }}
-        />
-
-        <div className="relative z-10 max-w-screen-xl mx-auto px-6 md:px-10">
-          <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] text-text-light max-w-4xl">
-            <RevealText>Every person and place has a story<span className="period-orange" aria-hidden="true" /></RevealText>
-            <RevealText delay={0.1}>
-              We find yours<span className="period-orange" aria-hidden="true" />
-            </RevealText>
-          </h2>
-          <motion.p
-            className="font-body text-lg text-muted mt-8 max-w-[65ch]"
-            variants={fadeUp}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Most of what makes Buffalo worth living in never makes it on camera.
-            Freshr Studios documents the people, places, and events shaping this city — the ones
-            residents might not even know about.
-          </motion.p>
         </div>
       </section>
 
@@ -308,6 +251,7 @@ export default function Home() {
                 description={s.description}
                 included={s.included}
                 upgradeLine={s.upgradeLine}
+                specs={s.specs}
                 bestFor={s.bestFor}
                 whatFor={s.whatFor}
                 badge={s.title === 'First Frame' ? FIRST_FRAME_BADGE : undefined}
@@ -385,9 +329,9 @@ export default function Home() {
 
             {/* Label */}
             <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8">
-              <p className="font-body text-xs uppercase tracking-widest text-white/50 mb-1">2025 Highlight Reel</p>
+              <p className="font-body text-xs uppercase tracking-widest text-white/50 mb-1">2025</p>
               <p className="font-display text-3xl md:text-5xl uppercase text-white leading-none">
-                The Reel<span className="period-orange" aria-hidden="true" />
+                Showreel<span className="period-orange" aria-hidden="true" />
               </p>
             </div>
           </motion.div>
@@ -466,7 +410,7 @@ export default function Home() {
             Ready to tell something real? Let's talk.
           </p>
           <DirectionalCTA to="/contact" className="mt-10">
-            Start the Conversation
+            Let's Talk
           </DirectionalCTA>
         </motion.div>
       </section>

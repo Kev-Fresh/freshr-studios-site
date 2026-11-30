@@ -5,7 +5,6 @@ import usePageTitle from '../hooks/usePageTitle'
 import ServiceCard from '../components/ServiceCard'
 import DirectionalCTA from '../components/DirectionalCTA'
 import UnderlineBar from '../components/UnderlineBar'
-import FivePillars from '../components/FivePillars'
 import FoundingFive, { FIRST_FRAME_BADGE } from '../components/FoundingFive'
 import PageHero from '../components/PageHero'
 import { SERVICES } from '../data/services'
@@ -91,6 +90,7 @@ export default function Services() {
               description={s.description}
               included={s.included}
               upgradeLine={s.upgradeLine}
+              specs={s.specs}
               bestFor={s.bestFor}
               whatFor={s.whatFor}
               badge={s.title === 'First Frame' ? FIRST_FRAME_BADGE : undefined}
@@ -126,6 +126,7 @@ export default function Services() {
               description={s.description}
               included={s.included}
               upgradeLine={s.upgradeLine}
+              specs={s.specs}
               bestFor={s.bestFor}
               whatFor={s.whatFor}
               badge={undefined}
@@ -137,31 +138,7 @@ export default function Services() {
             />
           ))}
 
-          <p className="font-body text-sm text-muted mt-10">
-            Not sure which one fits?{' '}
-            <Link to="/contact" className="text-orange hover:text-orange/70 transition-colors duration-150">
-              Let's talk →
-            </Link>
-          </p>
 
-        </div>
-      </section>
-
-      {/* ── Five Pillars ─────────────────────────────────────── */}
-      <section data-nav-theme="light" className="section-light py-20 md:py-28">
-        <div className="max-w-screen-xl mx-auto px-6 md:px-10">
-          <motion.h2
-            className="section-title text-text-dark"
-            variants={fadeUp}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            The Five <span className="whitespace-nowrap">Pillars<span className="period-orange" aria-hidden="true" /></span>
-          </motion.h2>
-          <UnderlineBar className="mb-14" />
-          <FivePillars variant="grid" />
         </div>
       </section>
 
@@ -180,11 +157,11 @@ export default function Services() {
               Not sure which service<br />is right for you<span className="text-orange">?</span>
             </p>
             <p className="font-body text-muted mt-4 max-w-sm">
-              Tell us about your project. We'll figure it out together.
+              Tell me about your project. We'll figure it out together.
             </p>
           </div>
           <DirectionalCTA to="/contact?service=not-sure" className="shrink-0">
-            Talk to us
+            Let's Talk
           </DirectionalCTA>
         </motion.div>
       </section>

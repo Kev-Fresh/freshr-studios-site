@@ -50,7 +50,7 @@ export default function FoundingFive() {
               </span>
             </div>
             <p className="font-body text-sm text-white/80">
-              Five Buffalo stories. Founding rate.
+              5 Buffalo businesses get a First Frame film at a founding rate.
             </p>
           </div>
           <Link

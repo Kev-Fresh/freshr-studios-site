@@ -189,7 +189,7 @@ export default function Contact() {
           >
             <div>
               <p className="font-body text-xs uppercase tracking-widest text-muted mb-1">
-                Or reach us directly
+                Or reach me directly
               </p>
               <a
                 href="mailto:hello@freshrstudios.com"

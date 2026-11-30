@@ -11,7 +11,7 @@ import shellyVideo   from '../assets/Videos/Shellys_Skate_Jam.mov'
 import jessVideo     from '../assets/Videos/Jess_Final_compressed.mp4'
 
 const WORK_ITEMS = [
-  { title: '2025 Highlight Reel', category: 'Video', video: montageVideo },
+  { title: 'Showreel', category: 'Video', video: montageVideo },
   { title: "Shelly's Skate Jam", category: 'Event', thumbnail: thumbShelly, playVideo: shellyVideo },
   { title: 'Poetry Book Signing',  category: 'Event', thumbnail: thumbJess,      playVideo: jessVideo },
 ]

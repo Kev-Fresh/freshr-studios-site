@@ -4,6 +4,7 @@ export const SERVICES = [
   {
     title: 'First Frame',
     tagline: 'One day. One business. Camera woven throughout.',
+    specs: '1 shoot day · 3–5 min film · interview woven into the day',
     bestFor: 'Best for a shop, studio, or small business',
     whatFor: 'Gives new customers a real reason to choose you over the place down the street.',
     description: [
@@ -24,6 +25,7 @@ export const SERVICES = [
   {
     title: 'Sit Down',
     tagline: 'Two days. One subject. The full interview portrait.',
+    specs: '2 shoot days · 5–10 min film · lit sit-down interview',
     bestFor: 'Best for a founder or person with a story to tell',
     whatFor: 'Puts a face and a voice to the person behind the business, the person people come back for.',
     description: [
@@ -45,6 +47,7 @@ export const SERVICES = [
   {
     title: 'The Reel',
     tagline: 'One night. Ninety seconds. The whole room.',
+    specs: 'Full event · 90-second film',
     bestFor: 'Best for festivals, venues, nonprofits, and grand openings',
     whatFor: "This year's recap sells next year's tickets.",
     description: [

@@ -47,8 +47,7 @@ export default function About() {
               Some stories<br />don't get<br />told<span className="period-orange period-pulse" aria-hidden="true" />
             </h2>
             <p className="font-body text-text-dark/70 leading-relaxed max-w-[65ch]">
-              Buffalo is a city full of rich culture. There are communities that form cultures
-              and subcultures within those cultures. It's what makes Buffalo what it is. With so
+              Buffalo is full of culture — neighborhoods, scenes, and communities with their own stories. It's what makes Buffalo what it is. With so
               many things going on but not enough eyes on them, Freshr aims to tell the stories
               of the people and places that are shaping Buffalo for the better.
             </p>
