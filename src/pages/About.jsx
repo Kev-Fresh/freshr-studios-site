@@ -94,7 +94,7 @@ export default function About() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
           >
-            — Kevin Cole Jr., Founder, Freshr Studios
+            — Kevin Cole Jr., Founder & Director, Freshr Studios
           </motion.footer>
         </blockquote>
       </section>
@@ -112,7 +112,7 @@ export default function About() {
           >
             <img
               src={picOfMe}
-              alt="Kevin Cole Jr., Founder of Freshr Studios"
+              alt="Kevin Cole Jr., Founder & Director of Freshr Studios"
               className="w-40 h-40 md:w-56 md:h-56 object-cover object-top rounded-sm shrink-0"
             />
             <div className="flex flex-col gap-3 justify-center">
@@ -121,7 +121,7 @@ export default function About() {
               </p>
               <div>
                 <p className="font-body font-semibold text-text-dark">Kevin Cole Jr.</p>
-                <p className="font-body text-xs text-muted uppercase tracking-widest mt-0.5">Founder, Freshr Studios</p>
+                <p className="font-body text-xs text-muted uppercase tracking-widest mt-0.5">Founder & Director, Freshr Studios</p>
               </div>
             </div>
           </motion.div>

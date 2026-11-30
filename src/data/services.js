@@ -45,8 +45,8 @@ export const SERVICES = [
   {
     title: 'The Reel',
     tagline: 'One night. Ninety seconds. The whole room.',
-    bestFor: 'Best for parties, launches, and nights out',
-    whatFor: "Makes people who missed it wish they'd been there, so they show up next time.",
+    bestFor: 'Best for festivals, venues, nonprofits, and grand openings',
+    whatFor: "This year's recap sells next year's tickets.",
     description: [
       'Ninety seconds or less. The whole night.',
       'No interview. No narration. Just the energy of the room cut tight enough that you feel like you were there. The Reel is for the event that needs to be felt before the next one gets announced.',

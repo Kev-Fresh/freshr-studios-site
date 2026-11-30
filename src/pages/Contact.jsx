@@ -94,7 +94,7 @@ export default function Contact() {
               animate="show"
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              No pitch. No pressure. Tell me what you've built.
+              No pressure. Tell me what you've built.
             </motion.p>
             {showFoundingStrip && (
               <motion.div
@@ -129,7 +129,7 @@ export default function Contact() {
               </p>
               <div className="mt-3">
                 <p className="font-body text-[18px] font-semibold text-text-light">Kevin Cole Jr.</p>
-                <p className="font-body text-xs text-muted mt-1">Founder, Freshr Studios</p>
+                <p className="font-body text-xs text-muted mt-1">Founder & Director, Freshr Studios</p>
               </div>
             </motion.div>
 

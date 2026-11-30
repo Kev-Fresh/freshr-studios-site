@@ -174,7 +174,7 @@ export default function Home() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            Ads tell people to buy. A film shows them who you are.
+            Let people see you before they say yes.
           </motion.p>
         </div>
       </section>

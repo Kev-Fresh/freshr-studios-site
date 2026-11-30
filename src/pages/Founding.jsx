@@ -75,6 +75,15 @@ export default function Founding() {
               {full ? 'All spots claimed' : `${open} of ${TOTAL} spots open`}
             </span>
           </motion.div>
+          <motion.p
+            className="font-body text-sm text-muted mt-4 max-w-sm"
+            variants={fadeUp}
+            initial={reduced ? false : 'hidden'}
+            animate="show"
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Let people see you before they say yes.
+          </motion.p>
         </div>
       </section>
 
@@ -93,7 +102,7 @@ export default function Founding() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
               <p className="font-body text-lg text-text-dark/80 leading-relaxed max-w-[52ch]">
-                I'm building Freshr's archive with five Buffalo businesses this season. You get a full First Frame film at a founding rate. I get to show the city what we made together.
+                Five Buffalo businesses this season. You get a full First Frame film at a founding rate, a film that lets people see who you are before they ever walk in. I get to feature what we made together.
               </p>
               <div>
                 <p className="font-body text-xs uppercase tracking-widest text-muted mb-3">Why It Works</p>
