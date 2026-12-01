@@ -470,7 +470,6 @@ export default function Home() {
 
             {/* Label */}
             <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8">
-              <p className="font-body text-[10px] uppercase tracking-widest text-orange mb-1">Featured</p>
               <p className="font-body text-xs uppercase tracking-widest text-white/50 mb-1">2025</p>
               <p className="font-display text-3xl md:text-5xl uppercase text-white leading-none">
                 Showreel<span className="period-orange" aria-hidden="true" />

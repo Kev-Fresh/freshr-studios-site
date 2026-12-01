@@ -46,8 +46,7 @@ export default function FoundingFive() {
                 />
               ))}
               <span className="font-body text-sm text-white/50 ml-1">
-                {/* Once a spot is claimed (FOUNDING_SPOTS_CLAIMED > 0), switch to: `${open} of ${TOTAL} left` */}
-                5 spots
+                {open} of {TOTAL} spots open
               </span>
             </div>
             <p className="font-body text-sm text-white/80">

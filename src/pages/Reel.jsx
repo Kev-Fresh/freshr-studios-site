@@ -11,14 +11,14 @@ import thumbShelly  from '../assets/images/event-roller-skate.png'
 import thumbJess    from '../assets/images/Jess.png'
 
 const WHO_CARDS = [
-  { title: 'Festivals and organizers', body: "This year's recap is next year's ticket sales." },
+  { title: 'Festivals and organizers', body: "This year's recap can sell next year's tickets." },
   { title: 'Venues',       body: 'Halls, rinks, galleries, breweries. A packed night on film helps book the next one.' },
   { title: 'Nonprofits',   body: 'Your gala or community day, ready for grant reports and donor emails.' },
   { title: 'Grand openings', body: 'Opening day only happens once. Keep it working after the doors close.' },
 ]
 
 const REEL_STEPS = [
-  { n: '01', title: 'Sells next year',                  body: 'Drop it the day tickets go on sale. People buy what they can see.' },
+  { n: '01', title: 'Built to sell next year',                  body: 'Drop it the day tickets go on sale. People buy what they can see.' },
   { n: '02', title: 'Shows sponsors what they paid for', body: "Proof for this year's partners, and a pitch for next year's." },
   { n: '03', title: 'Keeps working for months',          body: "Your website, your socials, your grant reports, the email to next year's vendors." },
 ]
@@ -176,7 +176,7 @@ export default function Reel() {
                 variants={fadeUp} initial={reduced ? false : 'hidden'} animate="show"
                 transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
-                Your event happened once<span className="period-orange" aria-hidden="true" />{' '}
+                <span className="block">Your event happened once<span className="period-orange" aria-hidden="true" /></span>
                 The{' '}
                 <span className="relative inline-block">
                   Reel
@@ -251,7 +251,7 @@ export default function Reel() {
             whileInView="show" viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            Built for the people who run the night<span className="period-orange period-pulse" aria-hidden="true" />
+            Built for the people who make it happen<span className="period-orange period-pulse" aria-hidden="true" />
           </motion.h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {WHO_CARDS.map(({ title, body }, i) => (

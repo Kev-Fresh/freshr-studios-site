@@ -8,7 +8,7 @@ export const SERVICES = [
     bestFor: 'Best for a shop, studio, or small business',
     whatFor: 'Gives new customers a real reason to choose you over the place down the street.',
     description: [
-      'One day. One business. We show up, observe, and capture you doing what you actually do. Questions woven in naturally while you work. No staged moments. Just you being real on camera.',
+      'One day. One business. I show up, observe, and capture you doing what you actually do. Questions woven in naturally while you work. No staged moments. Just you being real on camera.',
       'One session. One story. Done right.',
     ],
     included: [

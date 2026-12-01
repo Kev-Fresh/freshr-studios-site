@@ -11,7 +11,7 @@ import shellyVideo   from '../assets/Videos/Shellys_Skate_Jam.mov'
 import jessVideo     from '../assets/Videos/Jess_Final_compressed.mp4'
 
 const WORK_ITEMS = [
-  { title: 'Showreel', category: 'Video', video: montageVideo },
+  { title: 'Showreel', category: 'Video', video: montageVideo, featured: false },
   { title: "Shelly's Skate Jam", category: 'Event', thumbnail: thumbShelly, playVideo: shellyVideo },
   { title: 'Poetry Book Signing',  category: 'Event', thumbnail: thumbJess,      playVideo: jessVideo },
 ]
@@ -94,7 +94,7 @@ export default function Work() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
             >
-              <WorkItem title={item.title} category={item.category} thumbnail={item.thumbnail} video={item.video} playVideo={item.playVideo} comingSoon={item.comingSoon} objectPosition={item.objectPosition} />
+              <WorkItem title={item.title} category={item.category} thumbnail={item.thumbnail} video={item.video} playVideo={item.playVideo} comingSoon={item.comingSoon} objectPosition={item.objectPosition} featured={item.featured !== false} />
             </motion.div>
           ))}
         </div>
@@ -112,6 +112,7 @@ export default function Work() {
                 playVideo={item.playVideo}
                 comingSoon={item.comingSoon}
                 objectPosition={item.objectPosition}
+                featured={item.featured !== false}
               />
             ))}
           </div>

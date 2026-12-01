@@ -5,7 +5,7 @@ const PILLARS = [
   {
     name: 'Clarity',
     condensed: "No confusion about what you're getting. Ever.",
-    expanded: "No confusion about what you're getting. We walk through every step before we shoot.",
+    expanded: "No confusion about what you're getting. I walk through every step before we shoot.",
   },
   {
     name: 'Craft',
@@ -14,13 +14,13 @@ const PILLARS = [
   },
   {
     name: 'Care',
-    condensed: 'We treat your story like it matters. Because it does.',
-    expanded: "We treat your story like it matters. Your project gets our full attention.",
+    condensed: 'I treat your story like it matters. Because it does.',
+    expanded: "I treat your story like it matters. Your project gets my full attention.",
   },
   {
     name: 'Community',
     condensed: 'Rooted in Buffalo. Always.',
-    expanded: "We're from Buffalo. We shoot Buffalo. We document the culture of the diaspora and the block.",
+    expanded: "I'm from Buffalo. I shoot Buffalo. I document the culture of the diaspora and the block.",
   },
   {
     name: 'Continuity',

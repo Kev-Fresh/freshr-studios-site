@@ -4,6 +4,9 @@ import { Link, useSearchParams } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle'
 import UnderlineBar from '../components/UnderlineBar'
 import { FOUNDING_SPOTS_CLAIMED } from '../components/FoundingFive'
+import montageVideo from '../assets/Videos/Montage.mp4'
+import thumbShelly  from '../assets/images/event-roller-skate.png'
+import thumbJess    from '../assets/images/Jess.png'
 
 const TOTAL = 5
 
@@ -102,12 +105,12 @@ export default function Founding() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
               <p className="font-body text-lg text-text-dark/80 leading-relaxed max-w-[52ch]">
-                Five Buffalo businesses this season. You get a full First Frame film at a founding rate, a film that lets people see who you are before they ever walk in. I get to feature what we made together.
+                Five Buffalo businesses this season get a full First Frame film at a founding rate. I get to feature what we made together.
               </p>
               <div>
                 <p className="font-body text-xs uppercase tracking-widest text-muted mb-3">Why It Works</p>
                 <p className="font-body text-text-dark/70 leading-relaxed max-w-[52ch]">
-                  People buy from people they feel like they know. Your film gives your regulars and the people who've never walked in a real look at who you are, in a form they'll actually watch and share. The clips keep you showing up in their feeds. The film turns "never heard of them" into "I gotta check them out."
+                  People buy from people they feel like they know. Your film gives your regulars and the people who've never walked in a real look at who you are, in a form they'll actually watch and share. The clips keep you showing up in their feeds. The film is built to turn "never heard of them" into "I gotta check them out."
                 </p>
               </div>
             </motion.div>
@@ -130,7 +133,6 @@ export default function Founding() {
                     '3 vertical clips for IG / TikTok',
                     'Music + color grade',
                     '1 round of revisions',
-                    'Films are scheduled one at a time so every story gets full attention.',
                     'A quick guide on where to post it so new customers actually see it.',
                   ].map((item) => (
                     <li key={item} className="font-body text-text-dark/80 flex items-start gap-2">
@@ -156,6 +158,41 @@ export default function Founding() {
                 </ul>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── See what I've filmed ─────────────────────────────── */}
+      <section data-nav-theme="dark" className="section-dark py-12 md:py-16 border-t border-white/10">
+        <div className="max-w-screen-xl mx-auto px-6 md:px-10">
+          <div className="flex items-baseline justify-between mb-6 md:mb-8">
+            <h2 className="font-display text-[clamp(1.5rem,3.5vw,3rem)] uppercase text-text-light leading-none">
+              See what I've filmed<span className="period-orange" aria-hidden="true" />
+            </h2>
+            <Link
+              to="/archive"
+              className="font-body text-xs uppercase tracking-widest text-text-light/50 hover:text-orange transition-colors duration-150 shrink-0 ml-6"
+            >
+              Full archive →
+            </Link>
+          </div>
+          <div className="grid grid-cols-3 gap-3 md:gap-6">
+            {[
+              { title: 'Showreel',           isVideo: true },
+              { title: "Shelly's Skate Jam", thumbnail: thumbShelly },
+              { title: 'Poetry Book Signing', thumbnail: thumbJess },
+            ].map(({ title, thumbnail, isVideo }) => (
+              <Link to="/archive" key={title} className="group flex flex-col gap-2">
+                <div className="relative aspect-[4/3] bg-[#111] border border-white/10 group-hover:border-orange/40 transition-colors duration-300 overflow-hidden">
+                  {isVideo ? (
+                    <video src={montageVideo} preload="metadata" muted playsInline className="w-full h-full object-cover opacity-80" />
+                  ) : (
+                    <img src={thumbnail} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  )}
+                </div>
+                <p className="hidden md:block font-body text-sm text-text-light/60 group-hover:text-orange transition-colors duration-150">{title}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -357,6 +394,9 @@ export default function Founding() {
               >
                 <p className="font-body text-xs uppercase tracking-widest text-muted">
                   Booking Through March 2027
+                </p>
+                <p className="font-body text-muted leading-relaxed max-w-[42ch]">
+                  Films are scheduled one at a time so every story gets full attention.
                 </p>
                 <p className="font-body text-muted leading-relaxed max-w-[42ch]">
                   No pitch deck. No agency middleman. Just you, your story, and a camera. I'll follow up within 24 hours to set up a quick call.

@@ -113,7 +113,7 @@ export default function Services() {
           {/* Lane 2 */}
           <div className="pt-14 pb-2">
             <span className="inline-block font-body text-xs uppercase tracking-widest bg-[#0E0E0E] text-white px-2 py-0.5 mb-2">For events</span>
-            <p className="font-body text-sm text-muted">The room, the energy, the night.</p>
+            <p className="font-body text-sm text-muted">The day, the crowd, the moment.</p>
           </div>
           {SERVICES.slice(2).map((s, i) => (
             <ServiceCard

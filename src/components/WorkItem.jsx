@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 
-export default function WorkItem({ title, category, thumbnail, video, playVideo, comingSoon, objectPosition = 'center' }) {
+export default function WorkItem({ title, category, thumbnail, video, playVideo, comingSoon, objectPosition = 'center', featured = true }) {
   const reduced    = useReducedMotion()
   const videoRef   = useRef(null)
   const lightboxRef = useRef(null)
@@ -175,7 +175,7 @@ export default function WorkItem({ title, category, thumbnail, video, playVideo,
 
       {/* Title */}
       <div className="mt-3">
-        <p className="font-body text-[10px] uppercase tracking-widest text-orange mb-0.5">Featured</p>
+        {featured && <p className="font-body text-[10px] uppercase tracking-widest text-orange mb-0.5">Featured</p>}
         <p className="font-body font-medium text-text-light truncate">
           {title}
         </p>

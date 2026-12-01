@@ -52,7 +52,7 @@ export default function About() {
               of the people and places that are shaping Buffalo for the better.
             </p>
             <p className="font-body text-text-dark/70 leading-relaxed max-w-[65ch]">
-              We show up, put what they do on camera, up close, and connect Buffalo with itself.
+              I show up, put what they do on camera, up close, and connect Buffalo with itself.
             </p>
           </motion.div>
         </div>
@@ -118,6 +118,9 @@ export default function About() {
               <p className="font-body text-text-dark/80 leading-relaxed max-w-[52ch]">
                 Kevin Cole Jr. is the founder and director of Freshr Studios. Born and raised in Buffalo, he started Freshr to put a camera on the people and places the city doesn't see enough of.
               </p>
+              <p className="font-body text-text-dark/80 leading-relaxed max-w-[52ch]">
+                When you work with Freshr, you work with me. I shoot it, I edit it, and I answer your messages.
+              </p>
               <div>
                 <p className="font-body font-semibold text-text-dark">Kevin Cole Jr.</p>
                 <p className="font-body text-xs text-muted uppercase tracking-widest mt-0.5">Founder & Director, Freshr Studios</p>
@@ -159,7 +162,7 @@ export default function About() {
             Ready to work<span className="text-orange">?</span>
           </p>
           <DirectionalCTA to="/contact" className="shrink-0">
-            Start the Conversation
+            Let's Talk
           </DirectionalCTA>
         </motion.div>
       </section>
