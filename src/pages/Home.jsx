@@ -89,7 +89,7 @@ export default function Home() {
             animate="show"
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            Buffalo's Story Studio<span className="period-orange" aria-hidden="true" />
+            Not an ad. A feature<span className="period-orange" aria-hidden="true" />
           </motion.h1>
 
           <motion.div
@@ -100,10 +100,7 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="font-body text-lg md:text-xl text-white/70">
-              Short docs about the people and places shaping Buffalo.
-            </p>
-            <p className="font-body text-sm text-white/45 mt-1">
-              Let people see you before they say yes.
+              Short films about Buffalo businesses and the people behind them, so new customers know you before they ever walk in.
             </p>
           </motion.div>
 
@@ -117,8 +114,9 @@ export default function Home() {
             <DirectionalCTA to="/archive" className="text-center md:text-left">
               See the Work
             </DirectionalCTA>
+            {/* Through March 2027: "Be one of the Founding Five →". After that, change to "Get Featured". */}
             <DirectionalCTA to="/founding" variant="primary" className="text-center md:text-left">
-              Claim a founding spot →
+              Be one of the Founding Five →
             </DirectionalCTA>
           </motion.div>
         </div>
