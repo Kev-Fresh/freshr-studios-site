@@ -133,16 +133,16 @@ export default function Home() {
   useMotionValueEvent(stepsProgress, 'change', (v) => {
     if (reduced) return
     setRevealed(prev => [
-      prev[0] || v >= 0.22,
-      prev[1] || v >= 0.57,
-      prev[2] || v >= 0.90,
+      prev[0] || v >= 0.08,
+      prev[1] || v >= 0.38,
+      prev[2] || v >= 0.68,
     ])
   })
 
   useEffect(() => {
     if (reduced) { setRevealed([true, true, true]); return }
     const v = stepsProgress.get()
-    setRevealed([v >= 0.22, v >= 0.57, v >= 0.90])
+    setRevealed([v >= 0.08, v >= 0.38, v >= 0.68])
   }, [reduced])
 
   const { scrollYProgress: ctaProgress } = useScroll({
