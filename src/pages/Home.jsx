@@ -404,7 +404,7 @@ export default function Home() {
         >
           <h2 className="font-display text-[clamp(48px,8vw,120px)] uppercase leading-none text-text-dark">
             Ready to<br />
-            get featured<span ref={periodRef} className="text-orange period-pulse">?</span>
+            get featured<span ref={periodRef} className="period-orange period-orange-cta period-pulse" aria-hidden="true" />
           </h2>
           <p className="font-body text-lg text-text-dark/60 mt-6 max-w-md mx-auto">
             Tell me about your spot.
