@@ -4,9 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle'
 import UnderlineBar from '../components/UnderlineBar'
 import { FOUNDING_SPOTS_CLAIMED } from '../components/FoundingFive'
-import montageVideo from '../assets/Videos/Montage.mp4'
-import thumbShelly  from '../assets/images/event-roller-skate.png'
-import thumbJess    from '../assets/images/Jess.png'
+import thumbShelly from '../assets/images/event-roller-skate.png'
+import thumbJess   from '../assets/images/Jess.png'
 
 const TOTAL = 5
 
@@ -176,19 +175,14 @@ export default function Founding() {
               Full archive →
             </Link>
           </div>
-          <div className="grid grid-cols-3 gap-3 md:gap-6">
+          <div className="grid grid-cols-2 gap-3 md:gap-6">
             {[
-              { title: 'Showreel',           isVideo: true },
               { title: "Shelly's Skate Jam", thumbnail: thumbShelly },
               { title: 'Poetry Book Signing', thumbnail: thumbJess },
-            ].map(({ title, thumbnail, isVideo }) => (
+            ].map(({ title, thumbnail }) => (
               <Link to="/archive" key={title} className="group flex flex-col gap-2">
                 <div className="relative aspect-[4/3] bg-[#111] border border-white/10 group-hover:border-orange/40 transition-colors duration-300 overflow-hidden">
-                  {isVideo ? (
-                    <video src={montageVideo} preload="metadata" muted playsInline className="w-full h-full object-cover opacity-80" />
-                  ) : (
-                    <img src={thumbnail} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  )}
+                  <img src={thumbnail} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <p className="hidden md:block font-body text-sm text-text-light/60 group-hover:text-orange transition-colors duration-150">{title}</p>
               </Link>
