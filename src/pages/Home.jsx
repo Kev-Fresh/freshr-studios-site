@@ -138,46 +138,50 @@ export default function Home() {
     if (!el) return
 
     let timers = []
+    let locked = false
 
-    const lockScroll = () => {
-      const scrollY = window.scrollY
-      const barW = window.innerWidth - document.documentElement.clientWidth
-      document.body.style.position = 'fixed'
-      document.body.style.top = `-${scrollY}px`
-      document.body.style.width = '100%'
-      document.body.style.overflow = 'hidden'
-      if (barW > 0) document.body.style.paddingRight = `${barW}px`
+    const noScroll  = (e) => e.preventDefault()
+    const noKeys    = (e) => {
+      if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key))
+        e.preventDefault()
     }
 
-    const unlockScroll = () => {
-      if (document.body.style.position !== 'fixed') return
-      const scrollY = Math.abs(parseInt(document.body.style.top || '0'))
-      document.body.style.position = ''
-      document.body.style.top = ''
-      document.body.style.width = ''
-      document.body.style.overflow = ''
-      document.body.style.paddingRight = ''
-      window.scrollTo(0, scrollY)
+    const lock = () => {
+      if (locked) return
+      locked = true
+      document.documentElement.style.overflow = 'hidden'
+      window.addEventListener('wheel',     noScroll, { passive: false })
+      window.addEventListener('touchmove', noScroll, { passive: false })
+      window.addEventListener('keydown',   noKeys)
+    }
+
+    const unlock = () => {
+      if (!locked) return
+      locked = false
+      document.documentElement.style.overflow = ''
+      window.removeEventListener('wheel',     noScroll)
+      window.removeEventListener('touchmove', noScroll)
+      window.removeEventListener('keydown',   noKeys)
     }
 
     const obs = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       obs.disconnect()
-      lockScroll()
+      lock()
       animate(lineMotionValue, 1, { duration: 2.5, ease: 'linear' })
       timers = [
-        setTimeout(() => setRevealed([true, false, false]),           200),
-        setTimeout(() => setRevealed(p => [p[0], true, false]),       950),
-        setTimeout(() => setRevealed(p => [p[0], p[1], true]),       1700),
-        setTimeout(unlockScroll,                                      2800),
+        setTimeout(() => setRevealed([true, false, false]),       200),
+        setTimeout(() => setRevealed(p => [p[0], true, false]),   950),
+        setTimeout(() => setRevealed(p => [p[0], p[1], true]),   1700),
+        setTimeout(unlock,                                        2800),
       ]
-    }, { threshold: 0.5 })
+    }, { threshold: 0.3 })
 
     obs.observe(el)
     return () => {
       obs.disconnect()
       timers.forEach(clearTimeout)
-      unlockScroll()
+      unlock()
     }
   }, [reduced])
 
