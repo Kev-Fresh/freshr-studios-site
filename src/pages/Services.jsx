@@ -135,6 +135,7 @@ export default function Services() {
               ctaHref={s.ctaHref}
               image={s.image}
               video={s.video}
+              pageHref={s.title === 'The Reel' ? '/reel' : undefined}
             />
           ))}
 

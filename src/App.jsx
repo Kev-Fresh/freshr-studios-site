@@ -11,6 +11,7 @@ import Work from './pages/Work'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Founding from './pages/Founding'
+import Reel from './pages/Reel'
 
 function AppInner() {
   const location = useLocation()
@@ -34,6 +35,7 @@ function AppInner() {
             <Route path="/about"    element={<PageTransition><About /></PageTransition>} />
             <Route path="/contact"  element={<PageTransition><Contact /></PageTransition>} />
             <Route path="/founding" element={<PageTransition><Founding /></PageTransition>} />
+            <Route path="/reel"     element={<PageTransition><Reel /></PageTransition>} />
           </Routes>
         </AnimatePresence>
       </main>

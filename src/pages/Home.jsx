@@ -577,6 +577,7 @@ export default function Home() {
                 image={s.image}
                 video={s.video}
                 onDark={false}
+                pageHref={s.title === 'The Reel' ? '/reel' : undefined}
               />
             ))}
           </div>

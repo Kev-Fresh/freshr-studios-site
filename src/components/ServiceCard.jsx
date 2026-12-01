@@ -105,7 +105,7 @@ export default function ServiceCard({
   cta = 'Book this', ctaHref = '/contact',
   specs, bestFor, whatFor, badge, badgeHref, featured = false,
   index, onDark = true, image, video,
-  id, initialOpen = false,
+  id, initialOpen = false, pageHref,
 }) {
   const [open, setOpen] = useState(initialOpen)
   const reduced = useReducedMotion()
@@ -170,6 +170,15 @@ export default function ServiceCard({
 
           {/* Right: Book link + toggle */}
           <div className="flex items-center gap-4 ml-4 shrink-0">
+            {pageHref && (
+              <Link
+                to={pageHref}
+                onClick={(e) => e.stopPropagation()}
+                className="font-body text-xs uppercase tracking-widest text-muted hover:text-orange transition-colors duration-150 hidden sm:inline"
+              >
+                See The Reel →
+              </Link>
+            )}
             <Link
               to={ctaHref}
               className="font-body text-xs uppercase tracking-widest text-orange hover:text-orange/70 transition-colors duration-150 hidden sm:inline"
