@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import usePageTitle from '../hooks/usePageTitle'
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, useMotionValueEvent } from 'motion/react'
 import { Link } from 'react-router-dom'
 import ServiceCard from '../components/ServiceCard'
 import WorkItem from '../components/WorkItem'
@@ -22,6 +22,12 @@ const WORK_PREVIEW = [
   { title: 'Fireworks in the Field', category: 'Event', thumbnail: thumbFireworks, comingSoon: true },
 ]
 
+const STEPS = [
+  { n: '01', body: 'Your film lives where people look you up: your website, your Google profile, your link in bio.' },
+  { n: '02', body: 'The vertical clips go where people scroll: Instagram, TikTok, Stories.' },
+  { n: '03', body: "So when they finally walk in, it doesn't feel like the first time." },
+]
+
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   show:   { opacity: 1, y: 0  },
@@ -40,6 +46,30 @@ export default function Home() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  const stepsRef = useRef(null)
+  const [revealed, setRevealed] = useState([false, false, false])
+
+  const { scrollYProgress: stepsProgress } = useScroll({
+    target: stepsRef,
+    offset: ['start 85%', 'end 50%'],
+  })
+  const lineProgress = useTransform(stepsProgress, [0, 1], ['0%', '100%'])
+
+  useMotionValueEvent(stepsProgress, 'change', (v) => {
+    if (reduced) return
+    setRevealed(prev => [
+      prev[0] || v >= 0.22,
+      prev[1] || v >= 0.57,
+      prev[2] || v >= 0.90,
+    ])
+  })
+
+  useEffect(() => {
+    if (reduced) { setRevealed([true, true, true]); return }
+    const v = stepsProgress.get()
+    setRevealed([v >= 0.22, v >= 0.57, v >= 0.90])
+  }, [reduced])
 
   const { scrollYProgress: ctaProgress } = useScroll({
     target: ctaRef,
@@ -171,7 +201,7 @@ export default function Home() {
 
       {/* ── How it brings people in ──────────────────────────── */}
       <section data-nav-theme="light" className="section-light py-16 md:py-20 border-t border-text-dark/10">
-        <div className="max-w-screen-xl mx-auto px-6 md:px-10">
+        <div className="max-w-screen-xl mx-auto px-6 md:px-10" ref={stepsRef}>
           <motion.p
             className="font-body text-xs uppercase tracking-widest text-muted mb-10"
             variants={fadeUp}
@@ -182,26 +212,105 @@ export default function Home() {
           >
             How It Brings People In
           </motion.p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
-            {[
-              { n: '01', body: 'Your film lives where people look you up: your website, your Google profile, your link in bio.' },
-              { n: '02', body: 'The vertical clips go where people scroll: Instagram, TikTok, Stories.' },
-              { n: '03', body: "So when they finally walk in, it doesn't feel like the first time." },
-            ].map(({ n, body }, i) => (
+
+          {/* Desktop: horizontal timeline + 3-col grid */}
+          <div className="hidden md:block">
+            {/* Timeline track */}
+            <div className="relative h-[2px] mb-10">
+              <div className="absolute inset-0" style={{ backgroundColor: 'rgba(var(--rgb-accent), 0.15)' }} />
               <motion.div
-                key={n}
-                className="flex flex-col gap-3"
-                variants={fadeUp}
-                initial={reduced ? false : 'hidden'}
-                whileInView="show"
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute left-0 top-0 h-full"
+                style={{ width: lineProgress, backgroundColor: 'rgb(var(--rgb-accent))' }}
               >
-                <span className="font-display text-5xl leading-none" style={{ color: 'rgb(var(--rgb-accent))' }}>{n}</span>
-                <p className="font-body text-base text-text-dark/70 leading-relaxed">{body}</p>
+                <div
+                  className="absolute right-0 top-1/2 w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: 'rgb(var(--rgb-accent))', transform: 'translate(50%, -50%)' }}
+                />
               </motion.div>
-            ))}
+            </div>
+            {/* Grid */}
+            <div className="grid grid-cols-3 gap-16">
+              {STEPS.map(({ n, body }, i) => (
+                <div key={n} className="flex flex-col gap-3">
+                  <div className="relative h-12 overflow-hidden">
+                    <span
+                      className="font-display text-5xl leading-none absolute inset-0"
+                      style={{ color: 'rgb(var(--rgb-accent))', opacity: revealed[i] ? 0 : 0.18, transition: 'opacity 0.1s' }}
+                      aria-hidden="true"
+                    >{n}</span>
+                    <AnimatePresence>
+                      {revealed[i] && (
+                        <motion.span
+                          key="r"
+                          className="font-display text-5xl leading-none absolute inset-0"
+                          style={{ color: 'rgb(var(--rgb-accent))' }}
+                          initial={{ y: '100%' }}
+                          animate={{ y: '0%' }}
+                          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                        >{n}</motion.span>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                  <motion.p
+                    className="font-body text-base text-text-dark/70 leading-relaxed"
+                    initial={false}
+                    animate={revealed[i] ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: revealed[i] ? 0.42 : 0 }}
+                  >{body}</motion.p>
+                </div>
+              ))}
+            </div>
           </div>
+
+          {/* Mobile: vertical timeline + stacked items */}
+          <div className="md:hidden flex gap-6">
+            {/* Vertical track */}
+            <div className="relative w-[2px] self-stretch flex-shrink-0">
+              <div className="absolute inset-0" style={{ backgroundColor: 'rgba(var(--rgb-accent), 0.15)' }} />
+              <motion.div
+                className="absolute left-0 top-0 w-full"
+                style={{ height: lineProgress, backgroundColor: 'rgb(var(--rgb-accent))' }}
+              >
+                <div
+                  className="absolute bottom-0 left-1/2 w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: 'rgb(var(--rgb-accent))', transform: 'translate(-50%, 50%)' }}
+                />
+              </motion.div>
+            </div>
+            {/* Stacked steps */}
+            <div className="flex flex-col gap-10 flex-1">
+              {STEPS.map(({ n, body }, i) => (
+                <div key={n} className="flex flex-col gap-3">
+                  <div className="relative h-12 overflow-hidden">
+                    <span
+                      className="font-display text-5xl leading-none absolute inset-0"
+                      style={{ color: 'rgb(var(--rgb-accent))', opacity: revealed[i] ? 0 : 0.18, transition: 'opacity 0.1s' }}
+                      aria-hidden="true"
+                    >{n}</span>
+                    <AnimatePresence>
+                      {revealed[i] && (
+                        <motion.span
+                          key="r"
+                          className="font-display text-5xl leading-none absolute inset-0"
+                          style={{ color: 'rgb(var(--rgb-accent))' }}
+                          initial={{ y: '100%' }}
+                          animate={{ y: '0%' }}
+                          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                        >{n}</motion.span>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                  <motion.p
+                    className="font-body text-base text-text-dark/70 leading-relaxed"
+                    initial={false}
+                    animate={revealed[i] ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: revealed[i] ? 0.42 : 0 }}
+                  >{body}</motion.p>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </section>
 
