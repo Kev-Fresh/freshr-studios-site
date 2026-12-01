@@ -28,6 +28,56 @@ const STEPS = [
   { n: '03', body: "So when they finally walk in, it doesn't feel like the first time." },
 ]
 
+const PARA_WORDS = [
+  { w: 'Most',        g: null     },
+  { w: ' small',      g: null     },
+  { w: ' businesses', g: null     },
+  { w: ' post',       g: null     },
+  { w: ' the',        g: null     },
+  { w: ' same',       g: null     },
+  { w: ' promos',     g: null     },
+  { w: ' as',         g: null     },
+  { w: ' everyone',   g: null     },
+  { w: ' else,',      g: null     },
+  { w: ' and',        g: null     },
+  { w: ' people',     g: null     },
+  { w: ' scroll',     g: null     },
+  { w: ' right',      g: null     },
+  { w: ' past.',      g: null     },
+  { w: ' Nobody',     g: null     },
+  { w: ' sees',       g: null     },
+  { w: ' the',        g: 'hands'  },
+  { w: ' hands,',     g: 'hands'  },
+  { w: ' the',        g: 'history'},
+  { w: ' history,',   g: 'history'},
+  { w: ' or',         g: null     },
+  { w: ' the',        g: 'reason' },
+  { w: ' reason',     g: 'reason' },
+  { w: ' you',        g: 'reason' },
+  { w: ' opened',     g: 'reason' },
+  { w: ' the',        g: 'reason' },
+  { w: ' doors.',     g: 'reason' },
+  { w: ' A',          g: null     },
+  { w: ' Freshr',     g: null     },
+  { w: ' film',       g: null     },
+  { w: ' does.',      g: null     },
+  { w: ' It',         g: null     },
+  { w: ' shows',      g: null     },
+  { w: ' people',     g: null     },
+  { w: ' who',        g: null     },
+  { w: ' you',        g: null     },
+  { w: ' are,',       g: null     },
+  { w: ' and',        g: null     },
+  { w: ' gives',      g: null     },
+  { w: ' regulars',   g: null     },
+  { w: ' a',          g: null     },
+  { w: ' reason',     g: null     },
+  { w: ' to',         g: null     },
+  { w: ' keep',       g: null     },
+  { w: ' coming',     g: null     },
+  { w: ' back.',      g: null     },
+]
+
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   show:   { opacity: 1, y: 0  },
@@ -50,11 +100,26 @@ export default function Home() {
   const problemRef = useRef(null)
   const { scrollYProgress: problemProgress } = useScroll({
     target: problemRef,
-    offset: ['start 85%', 'end 55%'],
+    offset: ['start 100%', 'start 55%'],
   })
-  const problemBlurPx  = useTransform(problemProgress, [0, 0.4], [12, 0])
-  const problemOpacity = useTransform(problemProgress, [0, 0.4], [0.3, 1])
+  const problemBlurPx  = useTransform(problemProgress, [0, 1], [12, 0])
+  const problemOpacity = useTransform(problemProgress, [0, 1], [0.3, 1])
   const blurFilter     = useMotionTemplate`blur(${problemBlurPx}px)`
+
+  const paraRef = useRef(null)
+  const [paraFraction, setParaFraction] = useState(reduced ? 1 : 0)
+  const { scrollYProgress: paraProgress } = useScroll({
+    target: paraRef,
+    offset: ['start end', 'end 50%'],
+  })
+  useMotionValueEvent(paraProgress, 'change', (v) => {
+    if (reduced) return
+    setParaFraction(Math.min(Math.max(v, 0), 1))
+  })
+  useEffect(() => {
+    if (reduced) { setParaFraction(1); return }
+    setParaFraction(paraProgress.get())
+  }, [reduced])
 
   const stepsRef = useRef(null)
   const [revealed, setRevealed] = useState([false, false, false])
@@ -162,7 +227,7 @@ export default function Home() {
       </section>
 
       {/* ── The Problem ──────────────────────────────────────── */}
-      <section data-nav-theme="light" className="section-light py-20 md:py-28" ref={problemRef}>
+      <section data-nav-theme="light" className="section-light py-20 md:py-28">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10">
           <motion.p
             className="font-body text-xs uppercase tracking-widest text-muted mb-6"
@@ -187,31 +252,50 @@ export default function Home() {
             </motion.span>
             <motion.span
               className="block"
+              ref={problemRef}
               style={reduced ? {} : { filter: blurFilter, opacity: problemOpacity }}
             >
               Nobody's seen it<span className="period-orange" aria-hidden="true" />
             </motion.span>
           </h2>
-          <motion.p
-            className="font-body text-lg text-text-dark/70 max-w-[60ch] leading-relaxed mb-6"
-            variants={fadeUp}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          <p
+            ref={paraRef}
+            aria-label="Most small businesses post the same promos as everyone else, and people scroll right past. Nobody sees the hands, the history, or the reason you opened the doors. A Freshr film does. It shows people who you are, and gives regulars a reason to keep coming back."
+            className="font-body text-lg text-text-dark max-w-[60ch] leading-relaxed mb-6"
           >
-            Most small businesses post the same promos as everyone else, and people scroll right past. Nobody sees the hands, the history, or the reason you opened the doors. A Freshr film does. It shows people who you are, and gives regulars a reason to keep coming back.
-          </motion.p>
-          <motion.p
+            {(() => {
+              const N = PARA_WORDS.length
+              const handsActive   = paraFraction >= 17/N && paraFraction < 22/N
+              const historyActive = paraFraction >= 19/N && paraFraction < 24/N
+              const reasonActive  = paraFraction >= 22/N && paraFraction < 32/N
+              return PARA_WORDS.map(({ w, g }, i) => {
+                const t = Math.min(Math.max((paraFraction - i / N) / (4 / N), 0), 1)
+                const opacity = 0.25 + t * 0.45
+                const accent = !reduced && (
+                  (g === 'hands'   && handsActive)   ||
+                  (g === 'history' && historyActive) ||
+                  (g === 'reason'  && reasonActive)
+                )
+                return (
+                  <span
+                    key={i}
+                    aria-hidden="true"
+                    style={{
+                      opacity,
+                      ...(accent ? { color: 'rgb(var(--rgb-accent))' } : {}),
+                      transition: 'color 0.4s ease',
+                    }}
+                  >{w}</span>
+                )
+              })
+            })()}
+          </p>
+          <p
             className="font-body text-sm text-muted italic"
-            variants={fadeUp}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            style={{ opacity: Math.min(Math.max((paraFraction - 0.9) / 0.1, 0), 1) }}
           >
             Ads tell people to buy. A film shows them who you are.
-          </motion.p>
+          </p>
         </div>
       </section>
 
