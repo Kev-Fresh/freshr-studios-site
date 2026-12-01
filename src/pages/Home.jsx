@@ -407,7 +407,7 @@ export default function Home() {
             feature<span ref={periodRef} className="period-orange period-orange-cta period-pulse" aria-hidden="true" />
           </h2>
           <p className="font-body text-lg text-text-dark/60 mt-6 max-w-md mx-auto">
-            Tell me about your business.
+            Tell me why you opened the doors.
           </p>
           <DirectionalCTA to="/contact" className="mt-10">
             Let's Talk
