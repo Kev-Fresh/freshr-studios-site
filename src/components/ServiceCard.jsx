@@ -168,23 +168,26 @@ export default function ServiceCard({
             </div>
           </button>
 
-          {/* Right: Book link + toggle */}
-          <div className="flex items-center gap-4 ml-4 shrink-0">
-            {pageHref && (
+          {/* Right: links stacked on mobile, row on sm+; then toggle */}
+          <div className="flex items-center gap-3 ml-4 shrink-0">
+            <div className="flex flex-col sm:flex-row items-end sm:items-center gap-0 sm:gap-4">
               <Link
-                to={pageHref}
+                to={ctaHref}
                 onClick={(e) => e.stopPropagation()}
-                className="font-body text-xs uppercase tracking-widest text-muted hover:text-orange transition-colors duration-150 hidden sm:inline"
+                className="font-body text-xs uppercase tracking-widest text-orange hover:text-orange/70 transition-colors duration-150 min-h-[44px] sm:min-h-0 flex items-center"
               >
-                See The Reel →
+                Ask about it →
               </Link>
-            )}
-            <Link
-              to={ctaHref}
-              className="font-body text-xs uppercase tracking-widest text-orange hover:text-orange/70 transition-colors duration-150 hidden sm:inline"
-            >
-              Ask about it →
-            </Link>
+              {pageHref && (
+                <Link
+                  to={pageHref}
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-body text-xs uppercase tracking-widest text-muted hover:text-orange transition-colors duration-150 min-h-[44px] sm:min-h-0 flex items-center"
+                >
+                  See The Reel →
+                </Link>
+              )}
+            </div>
             <button
               onClick={() => setOpen(o => !o)}
               className="font-body text-2xl text-orange leading-none"

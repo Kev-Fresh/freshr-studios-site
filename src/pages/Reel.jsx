@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import usePageTitle from '../hooks/usePageTitle'
 import DirectionalCTA from '../components/DirectionalCTA'
-import montageVideo   from '../assets/Videos/Montage.mp4'
-import shellyVideo    from '../assets/Videos/Shellys_Skate_Jam.mov'
-import thumbMuralfest from '../assets/images/Muralfest.jpg'
-import thumbFireworks from '../assets/images/Fireworks.png'
-import thumbShelly    from '../assets/images/event-roller-skate.png'
+import montageVideo from '../assets/Videos/Montage.mp4'
+import shellyVideo  from '../assets/Videos/Shellys_Skate_Jam.mov'
+import jessVideo    from '../assets/Videos/Jess_Final_compressed.mp4'
+import thumbShelly  from '../assets/images/event-roller-skate.png'
+import thumbJess    from '../assets/images/Jess.png'
 
 const WHO_CARDS = [
   { title: 'Festivals and organizers', body: "This year's recap is next year's ticket sales." },
@@ -30,10 +30,8 @@ const HOW_STEPS = [
 ]
 
 const PROOF_ITEMS = [
-  { title: 'MuralFest',               thumbnail: thumbMuralfest, playVideo: null },
-  { title: 'Juneteenth',              thumbnail: null,           playVideo: null, missing: true },
-  { title: 'Fireworks in the Field',  thumbnail: thumbFireworks, playVideo: null },
-  { title: "Shelly's Skate Jam",      thumbnail: thumbShelly,    playVideo: shellyVideo },
+  { title: 'Poetry Book Signing', thumbnail: thumbJess,   playVideo: jessVideo  },
+  { title: "Shelly's Skate Jam",  thumbnail: thumbShelly, playVideo: shellyVideo },
 ]
 
 const fadeUp = {
@@ -218,9 +216,6 @@ export default function Reel() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
               </div>
-              <p className="font-body text-xs text-muted/50 mt-3 leading-relaxed">
-                Footage loop goes here: crowd, stage and fireworks cuts from MuralFest and Fireworks in the Field.
-              </p>
             </motion.div>
 
           </div>
@@ -373,40 +368,26 @@ export default function Reel() {
       {/* ── Proof ────────────────────────────────────────────── */}
       <section id="proof" data-nav-theme="dark" className="section-dark py-16 md:py-20">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10">
-          <motion.div
-            className="flex items-end justify-between mb-10"
+          <motion.h2
+            className="section-title text-text-light mb-10"
             variants={fadeUp} initial={reduced ? false : 'hidden'}
             whileInView="show" viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h2 className="section-title text-text-light">
-              Already on the reel<span className="period-orange period-pulse" aria-hidden="true" />
-            </h2>
-            <Link
-              to="/archive"
-              className="font-body text-xs uppercase tracking-widest text-text-light/50 hover:text-orange transition-colors duration-150 hidden md:inline shrink-0 ml-6"
-            >
-              Full archive →
-            </Link>
-          </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {PROOF_ITEMS.map(({ title, thumbnail, playVideo, missing }, i) => (
+            Already on the reel<span className="period-orange period-pulse" aria-hidden="true" />
+          </motion.h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 max-w-2xl">
+            {PROOF_ITEMS.map(({ title, thumbnail, playVideo }, i) => (
               <motion.div
                 key={title}
                 variants={fadeUp} initial={reduced ? false : 'hidden'}
                 whileInView="show" viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
               >
-                <ProofCard title={title} thumbnail={thumbnail} playVideo={playVideo} missing={missing} />
+                <ProofCard title={title} thumbnail={thumbnail} playVideo={playVideo} />
               </motion.div>
             ))}
           </div>
-          <Link
-            to="/archive"
-            className="md:hidden mt-8 inline-block font-body text-xs uppercase tracking-widest text-muted hover:text-orange transition-colors duration-150"
-          >
-            Full archive →
-          </Link>
         </div>
       </section>
 
