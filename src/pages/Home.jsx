@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import usePageTitle from '../hooks/usePageTitle'
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, useMotionValueEvent, useMotionTemplate } from 'motion/react'
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, useMotionValueEvent, useMotionTemplate, useMotionValue, animate } from 'motion/react'
 import { Link } from 'react-router-dom'
 import ServiceCard from '../components/ServiceCard'
 import WorkItem from '../components/WorkItem'
@@ -124,25 +124,61 @@ export default function Home() {
   const stepsRef = useRef(null)
   const [revealed, setRevealed] = useState([false, false, false])
 
-  const { scrollYProgress: stepsProgress } = useScroll({
-    target: stepsRef,
-    offset: ['start 85%', 'end 50%'],
-  })
-  const lineProgress = useTransform(stepsProgress, [0, 1], ['0%', '100%'])
-
-  useMotionValueEvent(stepsProgress, 'change', (v) => {
-    if (reduced) return
-    setRevealed(prev => [
-      prev[0] || v >= 0.08,
-      prev[1] || v >= 0.38,
-      prev[2] || v >= 0.68,
-    ])
-  })
+  const lineMotionValue = useMotionValue(0)
+  const lineProgress = useTransform(lineMotionValue, [0, 1], ['0%', '100%'])
 
   useEffect(() => {
-    if (reduced) { setRevealed([true, true, true]); return }
-    const v = stepsProgress.get()
-    setRevealed([v >= 0.08, v >= 0.38, v >= 0.68])
+    if (reduced) {
+      setRevealed([true, true, true])
+      lineMotionValue.set(1)
+      return
+    }
+
+    const el = stepsRef.current
+    if (!el) return
+
+    let timers = []
+
+    const lockScroll = () => {
+      const scrollY = window.scrollY
+      const barW = window.innerWidth - document.documentElement.clientWidth
+      document.body.style.position = 'fixed'
+      document.body.style.top = `-${scrollY}px`
+      document.body.style.width = '100%'
+      document.body.style.overflow = 'hidden'
+      if (barW > 0) document.body.style.paddingRight = `${barW}px`
+    }
+
+    const unlockScroll = () => {
+      if (document.body.style.position !== 'fixed') return
+      const scrollY = Math.abs(parseInt(document.body.style.top || '0'))
+      document.body.style.position = ''
+      document.body.style.top = ''
+      document.body.style.width = ''
+      document.body.style.overflow = ''
+      document.body.style.paddingRight = ''
+      window.scrollTo(0, scrollY)
+    }
+
+    const obs = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      obs.disconnect()
+      lockScroll()
+      animate(lineMotionValue, 1, { duration: 2.5, ease: 'linear' })
+      timers = [
+        setTimeout(() => setRevealed([true, false, false]),           200),
+        setTimeout(() => setRevealed(p => [p[0], true, false]),       950),
+        setTimeout(() => setRevealed(p => [p[0], p[1], true]),       1700),
+        setTimeout(unlockScroll,                                      2800),
+      ]
+    }, { threshold: 0.5 })
+
+    obs.observe(el)
+    return () => {
+      obs.disconnect()
+      timers.forEach(clearTimeout)
+      unlockScroll()
+    }
   }, [reduced])
 
   const { scrollYProgress: ctaProgress } = useScroll({
