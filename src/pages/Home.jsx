@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import usePageTitle from '../hooks/usePageTitle'
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, useMotionValueEvent } from 'motion/react'
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, useMotionValueEvent, useMotionTemplate } from 'motion/react'
 import { Link } from 'react-router-dom'
 import ServiceCard from '../components/ServiceCard'
 import WorkItem from '../components/WorkItem'
@@ -46,6 +46,15 @@ export default function Home() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  const problemRef = useRef(null)
+  const { scrollYProgress: problemProgress } = useScroll({
+    target: problemRef,
+    offset: ['start 85%', 'end 55%'],
+  })
+  const problemBlurPx  = useTransform(problemProgress, [0, 0.4], [12, 0])
+  const problemOpacity = useTransform(problemProgress, [0, 0.4], [0.3, 1])
+  const blurFilter     = useMotionTemplate`blur(${problemBlurPx}px)`
 
   const stepsRef = useRef(null)
   const [revealed, setRevealed] = useState([false, false, false])
@@ -153,7 +162,7 @@ export default function Home() {
       </section>
 
       {/* ── The Problem ──────────────────────────────────────── */}
-      <section data-nav-theme="light" className="section-light py-20 md:py-28">
+      <section data-nav-theme="light" className="section-light py-20 md:py-28" ref={problemRef}>
         <div className="max-w-screen-xl mx-auto px-6 md:px-10">
           <motion.p
             className="font-body text-xs uppercase tracking-widest text-muted mb-6"
@@ -165,17 +174,24 @@ export default function Home() {
           >
             The Problem
           </motion.p>
-          <motion.h2
-            className="font-display text-[clamp(2.25rem,5vw,4.5rem)] uppercase text-text-dark leading-tight max-w-3xl mb-8"
-            variants={fadeUp}
-            initial={reduced ? false : 'hidden'}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Your business has a story<span className="period-orange" aria-hidden="true" /><br />
-            Nobody's seen it<span className="period-orange" aria-hidden="true" />
-          </motion.h2>
+          <h2 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] uppercase text-text-dark leading-tight max-w-3xl mb-8">
+            <motion.span
+              className="block"
+              variants={fadeUp}
+              initial={reduced ? false : 'hidden'}
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Your business has a story<span className="period-orange" aria-hidden="true" />
+            </motion.span>
+            <motion.span
+              className="block"
+              style={reduced ? {} : { filter: blurFilter, opacity: problemOpacity }}
+            >
+              Nobody's seen it<span className="period-orange" aria-hidden="true" />
+            </motion.span>
+          </h2>
           <motion.p
             className="font-body text-lg text-text-dark/70 max-w-[60ch] leading-relaxed mb-6"
             variants={fadeUp}
