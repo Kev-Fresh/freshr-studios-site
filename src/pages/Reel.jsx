@@ -177,7 +177,19 @@ export default function Reel() {
                 transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
                 Your event happened once<span className="period-orange" aria-hidden="true" />{' '}
-                The Reel keeps it working all year<span className="period-orange period-pulse" aria-hidden="true" />
+                The{' '}
+                <span className="relative inline-block">
+                  Reel
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute left-0 -bottom-1 h-[3px] w-full"
+                    style={{ backgroundColor: 'rgb(var(--rgb-accent))', transformOrigin: 'left' }}
+                    initial={reduced ? false : { scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.55, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                </span>{' '}
+                keeps it working all year<span className="period-orange period-pulse" aria-hidden="true" />
               </motion.h1>
               <motion.p
                 className="font-body text-lg text-muted max-w-md mb-8 leading-relaxed"
