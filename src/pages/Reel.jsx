@@ -376,7 +376,7 @@ export default function Reel() {
           >
             Already on the reel<span className="period-orange period-pulse" aria-hidden="true" />
           </motion.h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 max-w-2xl">
+          <div className="grid grid-cols-2 gap-6 md:gap-10">
             {PROOF_ITEMS.map(({ title, thumbnail, playVideo }, i) => (
               <motion.div
                 key={title}
