@@ -122,8 +122,10 @@ export default function Work() {
       <section data-nav-theme="dark" className="section-dark pb-24">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10">
           <p className="font-body text-xs text-muted uppercase tracking-widest">
-            Now booking founding stories this season.{' '}
-            <Link to="/contact" className="hover:text-orange transition-colors duration-150">
+            <Link to="/founding" className="hover:text-orange transition-colors duration-150">
+              Now booking the Founding Five.
+            </Link>{' '}
+            <Link to="/founding" className="hover:text-orange transition-colors duration-150">
               Yours could be next.
             </Link>
           </p>
