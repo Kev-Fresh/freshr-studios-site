@@ -46,7 +46,8 @@ export default function FoundingFive() {
                 />
               ))}
               <span className="font-body text-sm text-white/50 ml-1">
-                {open} of {TOTAL} spots open
+                {/* Once a spot is claimed (FOUNDING_SPOTS_CLAIMED > 0), switch to: `${open} of ${TOTAL} left` */}
+                5 spots · booking through March 2027
               </span>
             </div>
             <p className="font-body text-sm text-white/80">

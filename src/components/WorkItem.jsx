@@ -175,6 +175,7 @@ export default function WorkItem({ title, category, thumbnail, video, playVideo,
 
       {/* Title */}
       <div className="mt-3">
+        <p className="font-body text-[10px] uppercase tracking-widest text-orange mb-0.5">Featured</p>
         <p className="font-body font-medium text-text-light truncate">
           {title}
         </p>

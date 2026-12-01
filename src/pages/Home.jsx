@@ -154,7 +154,7 @@ export default function Home() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
-            Most small businesses post the same promos as everyone else, and people scroll right past. Nobody sees the hands, the history, or the reason you opened the doors. A Freshr film does. It shows people who you are, so new customers feel like they know you before they ever walk in, and regulars have a reason to keep coming back.
+            Most small businesses post the same promos as everyone else, and people scroll right past. Nobody sees the hands, the history, or the reason you opened the doors. A Freshr film does. It shows people who you are, and gives regulars a reason to keep coming back.
           </motion.p>
           <motion.p
             className="font-body text-sm text-muted italic"
@@ -186,7 +186,7 @@ export default function Home() {
             {[
               { n: '01', body: 'Your film lives where people look you up: your website, your Google profile, your link in bio.' },
               { n: '02', body: 'The vertical clips go where people scroll: Instagram, TikTok, Stories.' },
-              { n: '03', body: "That's what it's built for: new customers walking in already feeling like they know you." },
+              { n: '03', body: "So when they finally walk in, it doesn't feel like the first time." },
             ].map(({ n, body }, i) => (
               <motion.div
                 key={n}
@@ -261,6 +261,7 @@ export default function Home() {
 
             {/* Label */}
             <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+              <p className="font-body text-[10px] uppercase tracking-widest text-orange mb-1">Featured</p>
               <p className="font-body text-xs uppercase tracking-widest text-white/50 mb-1">2025</p>
               <p className="font-display text-3xl md:text-5xl uppercase text-white leading-none">
                 Showreel<span className="period-orange" aria-hidden="true" />
@@ -402,11 +403,11 @@ export default function Home() {
           style={{ opacity: contentOpacity }}
         >
           <h2 className="font-display text-[clamp(48px,8vw,120px)] uppercase leading-none text-text-dark">
-            Your story<br />
-            starts here<span ref={periodRef} className="period-orange period-orange-cta period-pulse" aria-hidden="true" />
+            Ready to<br />
+            get featured<span ref={periodRef} className="period-orange period-orange-cta period-pulse" aria-hidden="true" />
           </h2>
           <p className="font-body text-lg text-text-dark/60 mt-6 max-w-md mx-auto">
-            Ready to tell something real? Let's talk.
+            Tell me about your spot.
           </p>
           <DirectionalCTA to="/contact" className="mt-10">
             Let's Talk
