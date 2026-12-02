@@ -230,8 +230,7 @@ export default function Home() {
       <section data-nav-theme="light" className="section-light py-20 md:py-28">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10">
           <motion.p
-            className="font-body text-xs font-bold uppercase tracking-widest mb-6"
-            style={{ color: 'rgb(var(--rgb-accent))' }}
+            className="font-body text-xs font-bold uppercase tracking-widest text-text-dark mb-6"
             variants={fadeUp}
             initial={reduced ? false : 'hidden'}
             whileInView="show"
@@ -304,8 +303,7 @@ export default function Home() {
       <section data-nav-theme="light" className="section-light py-16 md:py-20 border-t border-text-dark/10">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10" ref={stepsRef}>
           <motion.p
-            className="font-body text-xs font-bold uppercase tracking-widest mb-10"
-            style={{ color: 'rgb(var(--rgb-accent))' }}
+            className="font-body text-xs font-bold uppercase tracking-widest text-text-dark mb-10"
             variants={fadeUp}
             initial={reduced ? false : 'hidden'}
             whileInView="show"
