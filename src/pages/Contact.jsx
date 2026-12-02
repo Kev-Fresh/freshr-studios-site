@@ -61,7 +61,7 @@ function FoundingStrip({ onImage }) {
 }
 
 export default function Contact() {
-  usePageTitle('It Starts With a Conversation')
+  usePageTitle('Tell Me What You\'ve Built')
   const reduced = useReducedMotion()
   const [searchParams] = useSearchParams()
   const serviceParam = searchParams.get('service')
@@ -84,8 +84,8 @@ export default function Contact() {
               animate="show"
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="block">It starts with</span>
-              <span className="whitespace-nowrap">a conversation<span className="period-orange period-pulse" aria-hidden="true" /></span>
+              <span className="block">Tell me what</span>
+              <span className="whitespace-nowrap">you've built<span className="period-orange period-pulse" aria-hidden="true" /></span>
             </motion.h1>
             <UnderlineBar />
             <motion.p
@@ -96,7 +96,7 @@ export default function Contact() {
               animate="show"
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              No pressure. Tell me what you've built.
+              No pressure.
             </motion.p>
             {showFoundingStrip && (
               <motion.div
