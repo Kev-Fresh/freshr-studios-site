@@ -77,8 +77,8 @@ export default function Services() {
               variants={fadeUp}
               initial={reduced ? false : 'hidden'}
               whileInView="show"
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <ServiceCard
                 id={s.id}

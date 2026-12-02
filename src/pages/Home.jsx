@@ -556,18 +556,26 @@ export default function Home() {
             <FoundingFive />
           </motion.div>
           <div>
-            {SERVICES.map((s) => (
-              <ServiceCard
+            {SERVICES.map((s, i) => (
+              <motion.div
                 key={s.id}
-                id={s.id}
-                label={s.label}
-                headline={s.headline}
-                payoff={s.payoff}
-                spec={s.spec}
-                ctaLabel={s.ctaLabel}
-                ctaHref={s.ctaHref}
-                detail={s.detail}
-              />
+                variants={fadeUp}
+                initial={reduced ? false : 'hidden'}
+                whileInView="show"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <ServiceCard
+                  id={s.id}
+                  label={s.label}
+                  headline={s.headline}
+                  payoff={s.payoff}
+                  spec={s.spec}
+                  ctaLabel={s.ctaLabel}
+                  ctaHref={s.ctaHref}
+                  detail={s.detail}
+                />
+              </motion.div>
             ))}
           </div>
           <Link
