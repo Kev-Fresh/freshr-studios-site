@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle'
 import ServiceCard from '../components/ServiceCard'
 import DirectionalCTA from '../components/DirectionalCTA'
 import UnderlineBar from '../components/UnderlineBar'
-import FoundingFive, { FIRST_FRAME_BADGE } from '../components/FoundingFive'
+import FoundingFive from '../components/FoundingFive'
 import PageHero from '../components/PageHero'
 import { SERVICES } from '../data/services'
 
@@ -13,8 +13,6 @@ const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   show:   { opacity: 1, y: 0  },
 }
-
-const getServiceId = (s) => s.ctaHref.replace('/contact?service=', '')
 
 export default function Services() {
   usePageTitle('The Services')
@@ -70,76 +68,22 @@ export default function Services() {
         )}
       </PageHero>
 
-      {/* ── Service accordion ────────────────────────────────── */}
-      <section data-nav-theme="dark" className="section-dark pb-20 md:pb-32 border-t border-white/10">
-        <div className="max-w-screen-xl mx-auto px-6 md:px-10">
-
-          {/* Lane 1 */}
-          <div className="pt-6 pb-2">
-            <span className="inline-block font-body text-xs uppercase tracking-widest bg-[#0E0E0E] text-white px-2 py-0.5 mb-2">For businesses &amp; people</span>
-            <p className="font-body text-sm text-muted">Ads tell people to buy. A film shows them who you are.</p>
-          </div>
-          {SERVICES.slice(0, 2).map((s, i) => (
+      {/* ── Service list ─────────────────────────────────────── */}
+      <section data-nav-theme="light" className="section-light pb-20 md:pb-32 border-t border-text-dark/10">
+        <div className="max-w-screen-xl mx-auto px-6 md:px-10 pt-2">
+          {SERVICES.map((s) => (
             <ServiceCard
-              key={s.title}
-              id={getServiceId(s)}
-              initialOpen={getServiceId(s) === targetId}
-              index={i + 1}
-              title={s.title}
-              tagline={s.tagline}
-              description={s.description}
-              included={s.included}
-              upgradeLine={s.upgradeLine}
-              specs={s.specs}
-              bestFor={s.bestFor}
-              whatFor={s.whatFor}
-              badge={s.title === 'First Frame' ? FIRST_FRAME_BADGE : undefined}
-              badgeHref={s.title === 'First Frame' ? '/founding' : undefined}
-              featured={s.title === 'First Frame'}
-              cta={s.cta}
+              key={s.id}
+              id={s.id}
+              initialOpen={s.id === targetId}
+              label={s.label}
+              headline={s.headline}
+              line={s.line}
+              ctaLabel={s.ctaLabel}
               ctaHref={s.ctaHref}
-              image={s.image}
-              video={s.video}
+              detail={s.detail}
             />
           ))}
-
-          <p className="font-body text-sm text-muted mt-6 mb-2">
-            Something bigger? Multi-day docs and custom projects.{' '}
-            <Link to="/contact?service=custom" className="text-orange hover:text-orange/70 transition-colors duration-150">
-              Let's talk →
-            </Link>
-          </p>
-
-          {/* Lane 2 */}
-          <div className="pt-14 pb-2">
-            <span className="inline-block font-body text-xs uppercase tracking-widest bg-[#0E0E0E] text-white px-2 py-0.5 mb-2">For events</span>
-            <p className="font-body text-sm text-muted">The day, the crowd, the moment.</p>
-          </div>
-          {SERVICES.slice(2).map((s, i) => (
-            <ServiceCard
-              key={s.title}
-              id={getServiceId(s)}
-              initialOpen={getServiceId(s) === targetId}
-              index={i + 3}
-              title={s.title}
-              tagline={s.tagline}
-              description={s.description}
-              included={s.included}
-              upgradeLine={s.upgradeLine}
-              specs={s.specs}
-              bestFor={s.bestFor}
-              whatFor={s.whatFor}
-              badge={undefined}
-              featured={false}
-              cta={s.cta}
-              ctaHref={s.ctaHref}
-              image={s.image}
-              video={s.video}
-              pageHref={s.title === 'The Reel' ? '/reel' : undefined}
-            />
-          ))}
-
-
         </div>
       </section>
 

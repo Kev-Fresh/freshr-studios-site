@@ -6,7 +6,7 @@ import ServiceCard from '../components/ServiceCard'
 import WorkItem from '../components/WorkItem'
 import DirectionalCTA from '../components/DirectionalCTA'
 import UnderlineBar from '../components/UnderlineBar'
-import FoundingFive, { FIRST_FRAME_BADGE } from '../components/FoundingFive'
+import FoundingFive from '../components/FoundingFive'
 import heroVideo    from '../assets/Videos/Hero.mp4'
 import montageVideo from '../assets/Videos/Montage.mp4'
 import { SERVICES } from '../data/services'
@@ -556,27 +556,16 @@ export default function Home() {
             <FoundingFive />
           </motion.div>
           <div>
-            {SERVICES.map((s, i) => (
+            {SERVICES.map((s) => (
               <ServiceCard
-                key={s.title}
-                index={i + 1}
-                title={s.title}
-                tagline={s.tagline}
-                description={s.description}
-                included={s.included}
-                upgradeLine={s.upgradeLine}
-                specs={s.specs}
-                bestFor={s.bestFor}
-                whatFor={s.whatFor}
-                badge={s.title === 'First Frame' ? FIRST_FRAME_BADGE : undefined}
-                badgeHref={s.title === 'First Frame' ? '/founding' : undefined}
-                featured={s.title === 'First Frame'}
-                cta={s.cta}
+                key={s.id}
+                id={s.id}
+                label={s.label}
+                headline={s.headline}
+                line={s.line}
+                ctaLabel={s.ctaLabel}
                 ctaHref={s.ctaHref}
-                image={s.image}
-                video={s.video}
-                onDark={false}
-                pageHref={s.title === 'The Reel' ? '/reel' : undefined}
+                detail={s.detail}
               />
             ))}
           </div>
