@@ -562,7 +562,8 @@ export default function Home() {
                 id={s.id}
                 label={s.label}
                 headline={s.headline}
-                line={s.line}
+                payoff={s.payoff}
+                spec={s.spec}
                 ctaLabel={s.ctaLabel}
                 ctaHref={s.ctaHref}
                 detail={s.detail}

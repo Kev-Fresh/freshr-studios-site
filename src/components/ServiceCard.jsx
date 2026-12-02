@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 
 export default function ServiceCard({
-  id, label, headline, line, ctaLabel, ctaHref, detail,
+  id, label, headline, payoff, spec, ctaLabel, ctaHref, detail,
   onDark = false, initialOpen = false,
 }) {
   const [open, setOpen] = useState(initialOpen)
@@ -25,13 +25,14 @@ export default function ServiceCard({
       {/* ── Main row ─────────────────────────────────────── */}
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-10 py-6 md:py-8">
 
-        {/* Left: label + headline + line */}
+        {/* Left: label + headline + payoff + spec */}
         <div className="flex-1 min-w-0">
           <p className="font-body text-xs uppercase tracking-widest text-muted mb-1">{label}</p>
           <h3 className={`font-display text-[clamp(2rem,4vw,3.5rem)] uppercase leading-none ${headingColor} mb-2`}>
             {headline}<span className="period-orange" aria-hidden="true" />
           </h3>
-          <p className={`font-body text-sm ${bodyColor}`}>{line}</p>
+          <p className={`font-body text-sm ${bodyColor}`}>{payoff}</p>
+          {spec && <p className="font-body text-xs italic text-muted mt-1">{spec}</p>}
         </div>
 
         {/* Right: CTA + toggle — always rendered, stacks under line on mobile, row on md+ */}
