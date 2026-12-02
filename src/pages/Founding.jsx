@@ -74,7 +74,8 @@ export default function Founding() {
               />
             ))}
             <span className="font-body text-base text-muted ml-1">
-              {full ? 'All spots claimed' : `${open} of ${TOTAL} spots open`}
+              {/* Switch to `${open} of ${TOTAL} left` once a deposit lands */}
+              {full ? 'All spots claimed' : '5 spots'}
             </span>
           </motion.div>
           <motion.p

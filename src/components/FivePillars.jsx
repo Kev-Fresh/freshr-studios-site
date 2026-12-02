@@ -24,8 +24,8 @@ const PILLARS = [
   },
   {
     name: 'Continuity',
-    condensed: "Delivery isn't the end. We build relationships, not transactions.",
-    expanded: "Delivery isn't the end. We build relationships, not transactions.",
+    condensed: "Delivery isn't the end. It's when people start seeing you.",
+    expanded: "Delivery isn't the end. It's when people start seeing you.",
   },
 ]
 

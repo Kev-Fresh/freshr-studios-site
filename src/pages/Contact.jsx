@@ -47,7 +47,8 @@ function FoundingStrip({ onImage }) {
         className="font-body text-xs"
         style={{ color: onImage ? 'rgba(255,255,255,0.6)' : 'rgb(var(--rgb-muted))' }}
       >
-        Founding Five: {open} of {FOUNDING_TOTAL} spots open
+        {/* Switch to `${open} of ${FOUNDING_TOTAL} left` once a deposit lands */}
+        Founding Five: 5 spots
       </span>
       <Link
         to="/founding"
@@ -60,7 +61,7 @@ function FoundingStrip({ onImage }) {
 }
 
 export default function Contact() {
-  usePageTitle('Your Story Starts Here')
+  usePageTitle('It Starts With a Conversation')
   const reduced = useReducedMotion()
   const [searchParams] = useSearchParams()
   const serviceParam = searchParams.get('service')
@@ -83,7 +84,8 @@ export default function Contact() {
               animate="show"
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              Your Story <span className="whitespace-nowrap">Starts Here<span className="period-orange" aria-hidden="true" /></span>
+              <span className="block">It starts with</span>
+              <span className="whitespace-nowrap">a conversation<span className="period-orange period-pulse" aria-hidden="true" /></span>
             </motion.h1>
             <UnderlineBar />
             <motion.p

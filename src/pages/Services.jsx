@@ -53,7 +53,7 @@ export default function Services() {
               animate="show"
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              Three ways in. One standard of care.
+              Three ways to get seen.
             </motion.p>
             <motion.div
               className="mt-4"
@@ -103,7 +103,7 @@ export default function Services() {
               Not sure which service<br />is right for you<span className="text-orange">?</span>
             </p>
             <p className="font-body text-muted mt-4 max-w-sm">
-              Tell me about your project. We'll figure it out together.
+              Tell me about your project. I'll help you figure it out.
             </p>
           </div>
           <DirectionalCTA to="/contact?service=not-sure" className="shrink-0">
