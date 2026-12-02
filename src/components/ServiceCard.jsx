@@ -27,7 +27,7 @@ export default function ServiceCard({
 
         {/* Left: label + headline + payoff + spec */}
         <div className="flex-1 min-w-0">
-          <p className="font-body text-xs uppercase tracking-widest mb-1" style={{ color: 'rgb(var(--rgb-accent))' }}>{label}</p>
+          <p className="font-body text-xs font-bold uppercase tracking-widest mb-1" style={{ color: 'rgb(var(--rgb-accent))' }}>{label}</p>
           <h3 className={`font-display text-[clamp(2rem,4vw,3.5rem)] uppercase leading-none ${headingColor} mb-2`}>
             {headline}<span className="period-orange" aria-hidden="true" />
           </h3>
