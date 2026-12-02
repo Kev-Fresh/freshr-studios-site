@@ -71,14 +71,14 @@ export default function Services() {
       {/* ── Service list ─────────────────────────────────────── */}
       <section data-nav-theme="light" className="section-light pb-20 md:pb-32 border-t border-text-dark/10">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10 pt-2">
-          {SERVICES.map((s) => (
+          {SERVICES.map((s, i) => (
             <motion.div
               key={s.id}
               variants={fadeUp}
               initial={reduced ? false : 'hidden'}
               whileInView="show"
               viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <ServiceCard
                 id={s.id}
