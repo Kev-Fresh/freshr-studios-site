@@ -12,9 +12,9 @@ export const SERVICES = [
   {
     id: 'the-sit-down',
     label: 'Sit Down',
-    headline: "There's a story behind this business",
-    payoff: 'Puts faces and voices to the people behind the business, the ones customers come back for.',
-    spec: 'A 5–10 minute sit-down interview, lit and filmed over two days.',
+    headline: 'I want the full story',
+    payoff: 'A longer film built around a sit-down interview with you and your people.',
+    spec: '5–10 minutes, lit and filmed over two days.',
     ctaLabel: 'Ask about it →',
     ctaHref: '/contact?service=the-sit-down',
     detail: '2 shoot days · 5–10 min film · lit sit-down interview · best for the founder, the team, the people customers ask for by name',
