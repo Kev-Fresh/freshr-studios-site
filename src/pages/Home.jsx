@@ -193,7 +193,7 @@ export default function Home() {
             animate="show"
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            Not an ad. A feature<span className="period-orange" aria-hidden="true" />
+            Let them see you first<span className="period-orange" aria-hidden="true" />
           </motion.h1>
 
           <motion.div
@@ -204,7 +204,7 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="font-body text-lg md:text-xl text-white/70">
-              Short films about Buffalo businesses and the people behind them, so new customers know you before they ever walk in.
+              Short films about Buffalo businesses and the people behind them. Not an ad. A feature.
             </p>
           </motion.div>
 
